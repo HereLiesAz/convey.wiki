@@ -1,0 +1,22 @@
+//[convey](../../../index.md)/[compose.conveyance](../index.md)/[ConveyNounLexicon](index.md)
+
+# ConveyNounLexicon
+
+[common]\
+object [ConveyNounLexicon](index.md)
+
+The WordNet-3.0-backed noun classifier described in `docs/Procedural Animation of Subject-Verb-Object Typography.md` (§&quot;WordNet and Ontological Classification&quot;): real `index.noun`/`data.noun`/`noun.exc` data, not a hand-curated word list, following exactly the architecture of [ConveyVerbLexicon](../-convey-verb-lexicon/index.md) (same lemmatization-then-sense-resolution shape, same Simplified Lesk disambiguation on disagreement).
+
+Two properties are extracted per resolved WordNet sense:
+
+1. 
+   **Animacy** — computed offline (see the generation pipeline documented in the &quot;Implementation     status&quot; section of the SVO blueprint doc) via hypernym-chain traversal from every noun     synset up to WordNet's own `person.n.01` (offset 7846) or `animal.n.01` (offset 15388)     synsets. A synset is [ConveyNounAnimacy.Animate](../-convey-noun-animacy/-animate/index.md) iff that traversal reaches either root.     This is real WordNet hypernym data, just walked once at data-generation time rather than at     Kotlin runtime — the full hypernym pointer graph (an extra ~150,000 edges) isn't worth     shipping in the runtime blob when the only use of it is this one boolean per synset.     Known consequence, mirroring how [ConveyVerbClass](../-convey-verb-class/index.md)'s own doc comment documents VerbNet's     &quot;yell&quot; judgment call: WordNet's own hierarchy puts some colloquially-animate nouns (e.g.     &quot;robot&quot;, &quot;zombie&quot;) under `artifact`/`whole` rather than `animal`, so they resolve     [ConveyNounAnimacy.Inanimate](../-convey-noun-animacy/-inanimate/index.md) here — a real WordNet judgment, not a bug in this classifier.
+2. 
+   **Countability** — [ConveyNounCountability.Mass](../-convey-noun-countability/-mass/index.md) iff the resolved sense's own WordNet     lexicographer file is `noun.substance` (water, sand, gold, jelly...), else     [ConveyNounCountability.Count](../-convey-noun-countability/-count/index.md). This is a real, documented approximation: WordNet has no     dedicated mass/count marker field for nouns (unlike its adjective position markers), so     `noun.substance` domain membership is the closest real signal WordNet's own data exposes —     it will not flag less prototypical mass nouns from other domains (e.g. &quot;furniture&quot;,     &quot;information&quot;) as [ConveyNounCountability.Mass](../-convey-noun-countability/-mass/index.md).
+
+## Functions
+
+| Name | Summary |
+|---|---|
+| [classify](classify.md) | [common]<br>fun [classify](classify.md)(word: [String](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html), context: [String](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html) = &quot;&quot;): [ConveyNounProperties](../-convey-noun-properties/index.md)?<br>Resolves [word](classify.md) to its [ConveyNounProperties](../-convey-noun-properties/index.md), or null if [word](classify.md) has no WordNet noun entry at all (callers fall back to a default — see [ConveySvoScene](../-convey-svo-scene.md)). Builds one candidate per WordNet sense, in sense-frequency order; if every sense agrees on both animacy and countability, returns that unambiguously. On disagreement, with non-blank [context](classify.md), disambiguates via the same Simplified Lesk gloss-overlap scoring [ConveyVerbLexicon.classify](../-convey-verb-lexicon/classify.md) uses (excluding the query word's own inflected forms). Without a clear winner, falls back to the noun's primary (most frequent) WordNet sense. |
+| [lemmatize](lemmatize.md) | [common]<br>fun [lemmatize](lemmatize.md)(word: [String](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html)): [String](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html)?<br>Resolves [word](lemmatize.md) to its WordNet noun base form, exactly mirroring [ConveyVerbLexicon.lemmatize](../-convey-verb-lexicon/lemmatize.md)'s shape: the real `noun.exc` irregular-plural table first (e.g. &quot;mice&quot; -> &quot;mouse&quot;, &quot;children&quot; -> &quot;child&quot;), then WordNet's own regular detachment rules checked against the real lemma index, never applied blindly. Null if no base form has a WordNet noun entry at all. |

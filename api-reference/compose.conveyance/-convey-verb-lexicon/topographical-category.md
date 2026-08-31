@@ -1,0 +1,10 @@
+//[convey](../../../index.md)/[compose.conveyance](../index.md)/[ConveyVerbLexicon](index.md)/[topographicalCategory](topographical-category.md)
+
+# topographicalCategory
+
+[common]\
+fun [topographicalCategory](topographical-category.md)(word: [String](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html), context: [String](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html) = &quot;&quot;): [ConveyTopographicalCategory](../-convey-topographical-category/index.md)?
+
+The procedural static-layout category [word](topographical-category.md)'s resolved sense (same resolution [classify](classify.md) uses) suggests, or null if none of the categories' vocabulary matches. Generalizes the report's own single worked example (§&quot;Static Topographical Alignment and Concrete Poetry&quot;: &quot;if the engine parses a verb denoting a cascading downward movement... it can trigger a static typographical alignment rule&quot;) to the same &quot;verb's semantic path → static coordinate geometry&quot; principle across a small set of spatially-opposed categories, rather than hardcoding descent as the only shape a sentence's own geometry can take.
+
+Each category is a keyword check against the resolved sense's real WordNet gloss text — not a hypernym-chain traversal (verified against actual WordNet data: near-synonyms like &quot;fall&quot; and &quot;descend&quot; sit at inconsistent hypernym depths from their shared parent, so chain-ancestor checks miss several of the report's own named examples; gloss vocabulary catches them because WordNet's definitions themselves tend to cross-reference the same handful of words for the same concept). See [compose.conveyance.foundation.ConveyTopographicalPaths](../../compose.conveyance.foundation/-convey-topographical-paths/index.md) for the geometry each category actually drives.

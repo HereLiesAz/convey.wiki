@@ -1,0 +1,6 @@
+//[convey](../../../../index.md)/[compose.conveyance](../../index.md)/[ConveyGrammar](../index.md)/[GrammarEntry](index.md)/[GrammarEntry](-grammar-entry.md)
+
+# GrammarEntry
+
+[common]\
+constructor(meaning: [String](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html), spec: [AnimationSpec](https://developer.android.com/reference/kotlin/androidx/compose/animation/core/AnimationSpec.html)&lt;[Float](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html)&gt;, intSpec: [AnimationSpec](https://developer.android.com/reference/kotlin/androidx/compose/animation/core/AnimationSpec.html)&lt;[Int](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html)&gt; = spec.toIntSpec(), dpSpec: [AnimationSpec](https://developer.android.com/reference/kotlin/androidx/compose/animation/core/AnimationSpec.html)&lt;[Float](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html)&gt; = spec, description: [String](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html))

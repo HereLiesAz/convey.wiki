@@ -1,0 +1,8 @@
+//[convey](../../index.md)/[compose.conveyance](index.md)/[decayed](decayed.md)
+
+# decayed
+
+[common]\
+fun [AnimationSpec](https://developer.android.com/reference/kotlin/androidx/compose/animation/core/AnimationSpec.html)&lt;[Float](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html)&gt;.[decayed](decayed.md)(decay: [Float](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html), minDurationMillis: [Int](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html) = 80, maxStiffness: [Float](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html) = Spring.StiffnessHigh * 4): [AnimationSpec](https://developer.android.com/reference/kotlin/androidx/compose/animation/core/AnimationSpec.html)&lt;[Float](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html)&gt;
+
+Applies [decay](decayed.md) (see [conveyPracticeDecay](convey-practice-decay.md)) to this animation spec's ceremony: a [TweenSpec](https://developer.android.com/reference/kotlin/androidx/compose/animation/core/TweenSpec.html) gets proportionally shorter, never below [minDurationMillis](decayed.md); a [SpringSpec](https://developer.android.com/reference/kotlin/androidx/compose/animation/core/SpringSpec.html) gets proportionally stiffer (snappier), never above [maxStiffness](decayed.md). `decay = 1f` (unpracticed) leaves the spec unchanged. Other spec kinds (e.g. a snap, which has no ceremony to remove) are returned unchanged — there is no universal &quot;less ceremony&quot; transform for every spec shape.
