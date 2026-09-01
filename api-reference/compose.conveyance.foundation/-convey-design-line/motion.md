@@ -5,4 +5,4 @@
 [common]\
 val [motion](motion.md): [ConveyDesignMotion](../-convey-design-motion/index.md)
 
-See [ConveyDesignMotion](../-convey-design-motion/index.md) — defaults to no motion at all.
+See [ConveyDesignMotion](../-convey-design-motion/index.md) — defaults to no motion at all. Ignored when isAct is set.

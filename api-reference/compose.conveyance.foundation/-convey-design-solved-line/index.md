@@ -20,5 +20,5 @@ data class [ConveyDesignSolvedLine](index.md)(val line: [ConveyDesignLine](../-c
 | [axes](axes.md) | [common]<br>val [axes](axes.md): [ConveyDesignAxes](../-convey-design-axes/index.md) |
 | [column](column.md) | [common]<br>val [column](column.md): [ConveyDesignColumn](../-convey-design-column/index.md) |
 | [line](line.md) | [common]<br>val [line](line.md): [ConveyDesignLine](../-convey-design-line/index.md) |
-| [mirrored](mirrored.md) | [common]<br>val [mirrored](mirrored.md): [Boolean](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html)<br>True when the mirror-fallback rule (§11.6) fired for this line. |
+| [mirrored](mirrored.md) | [common]<br>val [mirrored](mirrored.md): [Boolean](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html)<br>True when the mirror-fallback rule (§11.6, or its block-level promotion, §11.7) fired for this line. |
 | [naturalWidth](natural-width.md) | [common]<br>val [naturalWidth](natural-width.md): [Float](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html) |
