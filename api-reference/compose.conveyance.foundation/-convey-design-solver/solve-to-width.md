@@ -1,0 +1,8 @@
+//[convey](../../../index.md)/[compose.conveyance.foundation](../index.md)/[ConveyDesignSolver](index.md)/[solveToWidth](solve-to-width.md)
+
+# solveToWidth
+
+[common]\
+fun [solveToWidth](solve-to-width.md)(text: [String](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html), nominal: [ConveyDesignAxes](../-convey-design-axes/index.md), targetWidth: [Float](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html), minSizeSp: [Float](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html) = MIN_REASONABLE_SIZE_SP, maxSizeSp: [Float](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html) = nominal.fontSizeSp * 1.5f, minCondensation: [Float](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html) = 62.5f, maxCondensation: [Float](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html) = 100.0f, maxTrackingSp: [Float](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html) = 2.0f): [ConveyDesignAxes](../-convey-design-axes/index.md)?
+
+Solves one line toward [targetWidth](solve-to-width.md) (column-fill mode, §11.4), walking size → condensation → tracking (weight is skipped — see [naturalWidth](natural-width.md)'s doc). Returns `null` when even the most extreme settings on every lever cannot reasonably reach the target; the caller applies the mirror-fallback rule (§11.6) in that case.
