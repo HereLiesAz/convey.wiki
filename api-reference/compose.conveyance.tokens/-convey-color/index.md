@@ -23,6 +23,8 @@ Container colors (PrimaryContainer, etc.) are for lower-emphasis surfaces that a
 
 This class is intentionally not a CompositionLocal default. Compose's MaterialTheme handles color theming. [ConveyColor](index.md) is a REFERENCE PALETTE — a semantic vocabulary you implement in your product's actual color scheme. Match your brand colors to these roles, not to arbitrary hex values.
 
+The values below are the real Material Design 3 baseline dark color scheme (the published tonal palette generated from seed color `#6750A4`), not invented — this is deliberate parity with [conveyance-expressive](https://github.com/HereLiesAz/conveyance-expressive)'s own `ExpressiveRole` container colors, one of the Conveyance ecosystem's actual style systems, rather than an arbitrary from-scratch hue choice. `SurfaceContainer*` are not independently published constants; M3's own dark-theme spec derives them by overlaying [Primary](-primary.md) onto [Surface](-surface.md) at the same per-elevation opacities Material's elevation-overlay algorithm uses (1dp=5%, 2dp=8%, 3dp=11%, 4dp=12%), computed here via [lerp](https://developer.android.com/reference/kotlin/androidx/compose/ui/graphics/package-summary.html) rather than guessed as literals.
+
 ## Properties
 
 | Name | Summary |
