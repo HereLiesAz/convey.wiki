@@ -5,4 +5,4 @@
 [common]\
 val [BottomLarge](-bottom-large.md): [Shape](https://developer.android.com/reference/kotlin/androidx/compose/ui/graphics/Shape.html)
 
-Bottom-rounded only. For elements attached to a top edge.
+Rounded on the bottom two corners only, 16dp.

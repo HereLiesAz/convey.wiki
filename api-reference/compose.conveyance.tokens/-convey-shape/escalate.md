@@ -5,4 +5,4 @@
 [common]\
 fun [escalate](escalate.md)(shape: [Shape](https://developer.android.com/reference/kotlin/androidx/compose/ui/graphics/Shape.html)): [Shape](https://developer.android.com/reference/kotlin/androidx/compose/ui/graphics/Shape.html)
 
-The shape that sits one level above [shape](escalate.md) in the hierarchy. Returns [Circle](-circle.md) if [shape](escalate.md) is already [Circle](-circle.md) or not in the scale. Used for expanding elements — a card expanding to full-screen should progress from Large toward ExtraLarge, not toward Circle.
+The next shape up from [shape](escalate.md) in [scale](scale.md). Returns [Circle](-circle.md) if [shape](escalate.md) is already [Circle](-circle.md) or isn't in [scale](scale.md).

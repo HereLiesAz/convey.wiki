@@ -5,4 +5,4 @@
 [common]\
 val [Circle](-circle.md): [Shape](https://developer.android.com/reference/kotlin/androidx/compose/ui/graphics/Shape.html)
 
-50% radius. Maximum interactivity signal. &quot;Touch me.&quot; Use for: FABs, icon buttons, avatar indicators, the single most touchable element. Do not use for anything that is not strongly interactive.
+50% radius -- a full circle/pill on a square bounding box. [compose.conveyance.foundation.ConveyFab](../../compose.conveyance.foundation/-convey-fab.md)'s collapsed shape and every circular affordance in `convey`'s own composables default to this.

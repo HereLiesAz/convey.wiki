@@ -5,4 +5,4 @@
 [common]\
 val [Medium](-medium.md): [Shape](https://developer.android.com/reference/kotlin/androidx/compose/ui/graphics/Shape.html)
 
-12dp radius. Medium interactive elements. Use for: chips, filters, segmented buttons, small cards.
+12dp radius. [compose.conveyance.foundation.ConveyCard](../../compose.conveyance.foundation/-convey-card.md)'s default shape.

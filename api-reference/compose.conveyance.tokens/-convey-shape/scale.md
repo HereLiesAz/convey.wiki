@@ -5,4 +5,4 @@
 [common]\
 val [scale](scale.md): [List](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html)&lt;[Shape](https://developer.android.com/reference/kotlin/androidx/compose/ui/graphics/Shape.html)&gt;
 
-All shapes in ascending radius order. Use for interpolating between shape tokens programmatically.
+[None](-none.md) through [Circle](-circle.md), in ascending radius order -- for interpolating between shape tokens programmatically.
